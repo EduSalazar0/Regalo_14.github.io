@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi raza ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ffc0cb;
+            --soft-pink: #ffd1dc;
+            --dark-pink: #ff69b4;
+            --deep-rose: #c71585;
+            --gold: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --white: #ffffff;
+            --cream: #fffaf0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* Fondo base con degradado */
+            background: linear-gradient(135deg, #fff0f3 0%, #ffc0cb 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 80px;
+            position: relative;
+        }
+
+        /* --- Patrón de Fondo Sutil --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Patrón SVG de pequeños corazones y puntos */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff69b4' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3Cpath d='M22.5 10c-2.485 0-4.5 2.015-4.5 4.5 0 2.485 2.015 4.5 4.5 4.5s4.5-2.015 4.5-4.5c0-2.485-2.015-4.5-4.5-4.5zm25 25c-2.485 0-4.5 2.015-4.5 4.5 0 2.485 2.015 4.5 4.5 4.5s4.5-2.015 4.5-4.5c0-2.485-2.015-4.5-4.5-4.5zm-35 15c-2.485 0-4.5 2.015-4.5 4.5 0 2.485 2.015 4.5 4.5 4.5s4.5-2.015 4.5-4.5c0-2.485-2.015-4.5-4.5-4.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Lluvia de Corazones (Acumulación) --- */
+        .heart-rain-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            top: -10vh;
+            opacity: 0;
+            --target-bottom: 0vh;
+            animation: fallAndStay linear forwards;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+        }
+
+        @keyframes fallAndStay {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { 
+                transform: translateY(calc(110vh - var(--target-bottom))) rotate(360deg); 
+                opacity: 1; 
+            }
+        }
+
+        /* --- Decoraciones de Esquina --- */
+        .corner-decoration {
+            position: fixed;
+            z-index: 20;
+            font-size: 3rem;
+            filter: drop-shadow(2px 2px 4px rgba(255, 215, 0, 0.5));
+        }
+        .top-left { top: 10px; left: 10px; transform: rotate(-15deg); }
+        .top-right { top: 10px; right: 10px; transform: rotate(15deg); }
+
+        /* --- Título --- */
+        header {
+            text-align: center;
+            margin: 3rem 0;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Destellos decorativos alrededor del título */
+        header::before, header::after {
+            content: '✨';
+            position: absolute;
+            font-size: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            animation: twinkle 2s infinite alternate;
+        }
+        header::before { left: -50px; }
+        header::after { right: -50px; }
+        @keyframes twinkle { from { opacity: 0.5; scale: 0.8; } to { opacity: 1; scale: 1.1; } }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 0.8rem;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-family: 'Parisienne', cursive;
+            color: var(--deep-rose);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            background: rgba(255,255,255,0.8);
+            padding: 8px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--soft-pink);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
+            display: inline-block;
+        }
+
+        /* --- Carrusel 3D (Fotos Grandes V2) --- */
+        .gallery-container {
+            perspective: 1500px; 
+            margin: 4rem auto;
+            width: 300px; 
+            height: 420px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gallery {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 25s linear infinite;
+        }
+        
+        .gallery:hover { animation-play-state: paused; }
+
+        .gallery img {
+            position: absolute;
+            width: 260px; 
+            height: 380px;
+            object-fit: cover;
+            border-radius: 15px;
+            /* Borde doble elegante */
+            border: 5px solid var(--white);
+            outline: 3px solid var(--gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 0 15px rgba(255, 215, 0, 0.4) inset;
+            left: 20px; top: 20px;
+            /* SOLUCIÓN AL CUADRO BLANCO: Fondo transparente */
+            background: transparent; 
+        }
+
+        /* Posicionamiento del carrusel */
+        .gallery img:nth-child(1) { transform: rotateY(0deg) translateZ(420px); }
+        .gallery img:nth-child(2) { transform: rotateY(40deg) translateZ(420px); }
+        .gallery img:nth-child(3) { transform: rotateY(80deg) translateZ(420px); }
+        .gallery img:nth-child(4) { transform: rotateY(120deg) translateZ(420px); }
+        .gallery img:nth-child(5) { transform: rotateY(160deg) translateZ(420px); }
+        .gallery img:nth-child(6) { transform: rotateY(200deg) translateZ(420px); }
+        .gallery img:nth-child(7) { transform: rotateY(240deg) translateZ(420px); }
+        .gallery img:nth-child(8) { transform: rotateY(280deg) translateZ(420px); }
+        .gallery img:nth-child(9) { transform: rotateY(320deg) translateZ(420px); }
+
+        @keyframes rotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* --- La Carta (Diseño de Lujo) --- */
+        .letter-section {
+            position: relative;
+            margin: 6rem 1rem 4rem 1rem;
+            z-index: 10;
+            max-width: 680px;
+        }
+
+        /* Marco exterior dorado */
+        .paper-frame {
+            padding: 10px;
+            background: var(--gold-gradient);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Decoraciones adicionales en el marco */
+        .paper-frame::before, .paper-frame::after {
+            content: '💖';
+            position: absolute;
+            font-size: 2rem;
+            z-index: 12;
+        }
+        .paper-frame::before { top: -15px; left: -15px; transform: rotate(-20deg); }
+        .paper-frame::after { bottom: -15px; right: -15px; transform: rotate(20deg); }
+
+        .paper {
+            background: var(--cream);
+            padding: 3.5rem;
+            border-radius: 8px;
+            /* Borde interno rosado */
+            border: 4px solid var(--soft-pink);
+            position: relative;
+            /* Textura de papel sutil */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23ffc0cb' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .paper-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #4a4a4a;
+            text-align: justify;
+            position: relative;
+        }
+        
+        /* Marca de agua de corazón */
+        .paper-content::after {
+            content: '❤';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15rem;
+            color: rgba(255, 192, 203, 0.15);
+            z-index: -1;
+            pointer-events: none;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .greeting {
+            font-family: 'Parisienne', cursive;
+            font-size: 2.2rem;
+            color: var(--dark-pink);
+            margin-bottom: 1.5rem;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .signature {
+            margin-top: 3rem;
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Flores decorativas */
+        .flower {
+            position: absolute;
+            font-size: 3.5rem;
+            z-index: 11;
+            filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.2));
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+        @keyframes sway { from {transform: rotate(-8deg);} to {transform: rotate(8deg);} }
+        .f1 { top: -40px; left: -40px; }
+        .f2 { top: -40px; right: -40px; }
+        .f3 { bottom: -35px; left: -35px; }
+        .f4 { bottom: -35px; right: -35px; }
+
+        /* --- Media Query para Celular --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .subtitle { font-size: 1.4rem; padding: 6px 20px; }
+            header::before, header::after { display: none; /* Ocultar destellos laterales en móvil */ }
+            
+            /* Ajustes del carrusel en móvil */
+            .gallery-container { width: 160px; height: 240px; margin: 3rem auto; }
+            .gallery img {
+                width: 150px; height: 230px;
+                left: 5px; top: 5px;
+                border-width: 3px; outline-width: 2px;
+            }
+            /* Radio reducido */
+            .gallery img:nth-child(1) { transform: rotateY(0deg) translateZ(240px); }
+            .gallery img:nth-child(2) { transform: rotateY(40deg) translateZ(240px); }
+            .gallery img:nth-child(3) { transform: rotateY(80deg) translateZ(240px); }
+            .gallery img:nth-child(4) { transform: rotateY(120deg) translateZ(240px); }
+            .gallery img:nth-child(5) { transform: rotateY(160deg) translateZ(240px); }
+            .gallery img:nth-child(6) { transform: rotateY(200deg) translateZ(240px); }
+            .gallery img:nth-child(7) { transform: rotateY(240deg) translateZ(240px); }
+            .gallery img:nth-child(8) { transform: rotateY(280deg) translateZ(240px); }
+            .gallery img:nth-child(9) { transform: rotateY(320deg) translateZ(240px); }
+            
+            .letter-section { margin: 4rem 1rem; }
+            .paper { padding: 2rem; }
+            .greeting { font-size: 1.8rem; }
+            .flower { font-size: 2.5rem; }
+            .paper-frame::before, .paper-frame::after { font-size: 1.5rem; }
+            .corner-decoration { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-rain-container" id="heartContainer"></div>
+
+    <div class="corner-decoration top-left">💐✨</div>
+    <div class="corner-decoration top-right">✨🌹</div>
+
+    <header>
+        <h1>Feliz San Valentín</h1>
+        <div class="subtitle">Para mi sabelotodo</div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery">
+            <img src="img/foto1.jpg" alt="Nosotros1">
+            <img src="img/foto2.jpg" alt="Nosotros2">
+            <img src="img/foto3.jpg" alt="Nosotros3">
+            <img src="img/foto4.jpg" alt="Nosotros4">
+            <img src="img/foto5.jpg" alt="Nosotros5">
+            <img src="img/foto6.jpg" alt="Nosotros6">
+            <img src="img/foto7.jpg" alt="Nosotros7">
+            <img src="img/foto8.jpg" alt="Nosotros8">
+            <img src="img/foto9.jpg" alt="Nosotros9">
+        </div>
+    </div>
+
+    <div class="letter-section">
+        <div class="flower f1">🌺✨</div>
+        <div class="flower f2">✨🌹</div>
+        <div class="flower f3">🌷</div>
+        <div class="flower f4">🌸✨</div>
+
+        <div class="paper-frame">
+            <div class="paper">
+                <div class="paper-content">
+                    <span class="greeting">Hola...</span>
+                    <p>
+                        Me gustaría empezar esto saludándote, algo cotidiano que hacemos todos los días, pero que quizá,
+                        con la costumbre, uno pierde de vista. A veces olvidamos ese éxtasis que representa empezar otro día 
+                        y hablar con la persona que te tiene enamorado.
+                    </p>
+                    <br>
+                    <p>
+                        Quiero dejar en claro que empecé este nuevo año acompañado de una persona espectacular. Eres una
+                        chica muy admirable, alguien que sobresale del resto con su forma de ser y actuar. Qué cosa más bonita 
+                        es poder conversar contigo y poder contarte mis cosas.
+                    </p>
+                    <br>
+                    <p>
+                        Realmente, cuando estoy contigo siento paz y eso es lo que verdaderamente valoro más, por sobre
+                        todas las cosas. Brindo por esos momentos cotidianos y todas las risas que te saco. Me encanta que tengas 
+                        tu opinión y que me dejes en claro las cosas que te parecen y las que no; creo que, en parte, por ti es que 
+                        hemos llegado hasta aquí, por todo lo que me has permitido y todo lo que hemos hablado.
+                    </p>
+                    <br>
+                    <p>
+                        Siento que voy por buen camino en mi vida. Gracias por eso.
+                    </p>
+                    <div class="signature">
+                        Te amo mucho, raza.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica de acumulación INMEDIATA ---
+        let floorLevel = 0; 
+        let totalHearts = 0;
+        const maxHeartsAllowed = 800; 
+
+        function createStackingHearts() {
+            const container = document.getElementById('heartContainer');
+            // Añadidos más símbolos variados
+            const symbols = ['❤️', '💖', '💗', '💕', '🌸', '✨', '💝', '🌹', '🥰'];
+            
+            let intervalTime = 150; 
+
+            const rainInterval = setInterval(() => {
+                if (totalHearts >= maxHeartsAllowed) {
+                    clearInterval(rainInterval);
+                    return;
+                }
+
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 98 + 'vw';
+                
+                const size = Math.random() * 1.3 + 0.8; 
+                heart.style.fontSize = size + 'rem';
+
+                const duration = Math.random() * 2 + 2.5; 
+                heart.style.animationDuration = duration + 's';
+
+                const variance = Math.random() * 6; 
+                const targetBottom = floorLevel + variance;
+
+                heart.style.setProperty('--target-bottom', `${targetBottom}vh`);
+                
+                container.appendChild(heart);
+                totalHearts++;
+
+                if (totalHearts % 3 === 0 && floorLevel < 130) {
+                    floorLevel += 0.5; 
+                }
+
+            }, intervalTime);
+        }
+
+        window.onload = createStackingHearts;
+    </script>
+</body>
+</html>
